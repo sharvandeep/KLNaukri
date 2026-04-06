@@ -1,0 +1,36 @@
+{% extends 'navbar/adminnavbar.html' %}
+{% load static %}
+
+{% block body %}
+
+<div class="container mt-5">
+    <div class="card p-4 shadow-lg">
+        <h2 class="text-center mb-4">Signup Form</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <input type="text" name="firstname" placeholder="First Name" class="form-control mb-3" required>
+
+            <input type="text" name="lastname" placeholder="Last Name" class="form-control mb-3" required>
+
+            <input type="email" name="email" placeholder="Email" class="form-control mb-3" required>
+
+            <input type="text" name="phonenumber" placeholder="Phone Number" class="form-control mb-3" required>
+
+            <select name="role" class="form-control mb-3" required>
+                <option value="">Select Role</option>
+                <option value="jobseeker">Job Seeker</option>
+                <option value="employer">Employer</option>
+            </select>
+
+            <!-- ✅ THIS WAS MISSING -->
+            <input type="password" name="password" placeholder="Password" class="form-control mb-3" required>
+
+            <button type="submit" class="btn btn-success w-100">Register</button>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

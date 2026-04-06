@@ -1,0 +1,35 @@
+{% extends 'navbar/adminnavbar.html' %}
+{% load static %}
+
+{% block body %}
+<div class="container text-center">
+  <div class="row">
+
+    <!-- INPUT BLOCK -->
+    <div class="col">
+      <h2>Input Block</h2>
+
+      <form method="POST" action="{% url 'printer' %}">
+        {% csrf_token %}
+        <input type="text" name="klu" placeholder="Enter a name"
+               class="form-control mb-3">
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+
+    <!-- OUTPUT BLOCK -->
+    <div class="col">
+      <h2>Output Block</h2>
+
+      {% if klu %}
+        <h4>You entered:</h4>
+        <p class="text-success fs-4">{{ klu }}</p>
+      {% else %}
+        <p class="text-muted">No input submitted yet</p>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}
